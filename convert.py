@@ -11,8 +11,13 @@ from PIL import Image
 import os
 import sys
 
-# ✅ Set Tesseract path (update if installed elsewhere)
-pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+# Tesseract configuration
+# Uses the system PATH by default.
+# Set TESSERACT_CMD only when Tesseract is installed in a custom location.
+TESSERACT_CMD = os.getenv("TESSERACT_CMD")
+
+if TESSERACT_CMD:
+    pytesseract.pytesseract.tesseract_cmd = TESSERACT_CMD
 
 # ------------------------------
 # Excel Converter
